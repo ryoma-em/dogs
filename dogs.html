@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>えむともづくの図鑑</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #f5f5f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 16px;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 500;
+      margin-bottom: 24px;
+      color: #333;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      border: 1px solid #e0e0d8;
+      padding: 20px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      width: 100%;
+      max-width: 420px;
+      margin-bottom: 16px;
+    }
+
+    .avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .name   { font-size: 17px; font-weight: 500; margin: 0 0 2px; color: #222; }
+    .breed  { font-size: 13px; color: #888; margin: 0 0 12px; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .tag {
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-weight: 500;
+    }
+    .t-amber  { background: #FAEEDA; color: #633806; }
+    .t-coral  { background: #FAECE7; color: #712B13; }
+    .t-teal   { background: #E1F5EE; color: #085041; }
+    .t-pink   { background: #FBEAF0; color: #72243E; }
+    .t-purple { background: #EEEDFE; color: #3C3489; }
+
+    .stats { display: flex; gap: 16px; flex-wrap: wrap; }
+    .stat { display: flex; flex-direction: column; }
+    .stat-label { font-size: 11px; color: #aaa; }
+    .stat-val   { font-size: 14px; font-weight: 500; color: #333; }
+    .divider    { width: 1px; background: #e0e0d8; }
+  </style>
+</head>
+<body>
+
+  <h1>えむともづくの図鑑</h1>
+
+  <!-- カード1：えむ -->
+  <div class="card">
+ <img class="avatar" src="えむくん.jpg" alt="えむ">
+    <div>
+      <p class="name">えむ</p>
+      <p class="breed">チワワ（ロングコート）</p>
+      <div class="tags">
+        <span class="tag t-amber">甘えん坊</span>
+        <span class="tag t-teal">おしっこするふり</span>
+        <span class="tag t-pink">寝顔がかわいい</span>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">性格</div>
+          <div class="stat-val">甘えん坊</div>
+        </div>
+        <div class="divider"></div>
+        <div class="stat">
+          <div class="stat-label">得意</div>
+          <div class="stat-val">おしっこするふり</div>
+        </div>
+        <div class="divider"></div>
+        <div class="stat">
+          <div class="stat-label">かわいいところ</div>
+          <div class="stat-val">寝顔</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- カード2：もづく -->
+  <div class="card">
+<img class="avatar" src="もづく.jpg" alt="もづく">
+    <div>
+      <p class="name">もづく</p>
+      <p class="breed">ポメラニアン × チワワ</p>
+      <div class="tags">
+        <span class="tag t-coral">元気いっぱい</span>
+        <span class="tag t-purple">人を虜にする</span>
+        <span class="tag t-teal">全部かわいい</span>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">性格</div>
+          <div class="stat-val">元気いっぱい</div>
+        </div>
+        <div class="divider"></div>
+        <div class="stat">
+          <div class="stat-label">得意</div>
+          <div class="stat-val">人を虜にする</div>
+        </div>
+        <div class="divider"></div>
+        <div class="stat">
+          <div class="stat-label">かわいいところ</div>
+          <div class="stat-val">全部</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
