@@ -185,7 +185,10 @@
     const d = new Date();
     return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
   }
-  function save() { localStorage.setItem('modzuku_v3', JSON.stringify(state)); }
+function save() {
+  state.totalWalks = Object.values(state.walks).reduce((sum, day) => sum + Object.keys(day).length, 0);
+  localStorage.setItem('modzuku_v3', JSON.stringify(state));
+}
   function fmt(date) { return `${String(date.getHours()).padStart(2,'0')}:${String(date.getMinutes()).padStart(2,'0')}`; }
 
   function buildPickerOptions() {
