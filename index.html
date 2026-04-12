@@ -9,164 +9,205 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: sans-serif; background: #f5f5f0; }
-    .app { max-width: 420px; margin: 0 auto; padding: 1rem; }
+    .app { max-width: 420px; margin: 0 auto; padding: 1rem; min-height: 100vh; }
     .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; }
     .header-left { display: flex; align-items: center; gap: 10px; }
-    .avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
-    .title { font-size: 17px; font-weight: 500; color: #222; }
+    .avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+    .title { font-size: 18px; font-weight: 600; color: #222; }
     .subtitle { font-size: 12px; color: #888; }
-    .card { background: white; border: 0.5px solid #e0e0d8; border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1rem; }
-    .card-title { font-size: 13px; font-weight: 500; color: #888; margin-bottom: 12px; }
-    .walk-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-    .walk-btn { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px; border-radius: 8px; border: 0.5px solid #ddd; background: white; cursor: pointer; }
-    .walk-btn.done { background: #E1F5EE; border-color: #5DCAA5; }
-    .walk-btn.edited { background: #E6F1FB; border-color: #85B7EB; }
-    .walk-btn .icon { font-size: 20px; }
-    .walk-btn .label { font-size: 11px; color: #888; }
-    .walk-btn.done .label { color: #085041; font-weight: 500; }
-    .walk-btn.edited .label { color: #0C447C; font-weight: 500; }
-    .walk-btn .time { font-size: 10px; color: #aaa; }
-    .walk-btn.done .time { color: #0F6E56; }
-    .walk-btn.edited .time { color: #185FA5; }
-    .edited-badge { font-size: 9px; color: #185FA5; background: #E6F1FB; border-radius: 4px; padding: 1px 4px; margin-top: 1px; }
-    .stats-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 1rem; }
-    .stat-card { background: #f5f5f0; border-radius: 8px; padding: 10px; text-align: center; }
-    .stat-num { font-size: 22px; font-weight: 500; color: #222; }
+    .total-badge { font-size: 12px; color: #888; background: white; border-radius: 20px; padding: 4px 10px; border: 0.5px solid #e0e0d8; }
+    .card { background: white; border: 0.5px solid #e0e0d8; border-radius: 14px; padding: 1rem 1.25rem; margin-bottom: 1rem; }
+    .card-title { font-size: 13px; font-weight: 600; color: #555; margin-bottom: 12px; }
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 1rem; }
+    .stat-card { background: white; border-radius: 12px; padding: 12px 8px; text-align: center; border: 0.5px solid #e0e0d8; }
+    .stat-num { font-size: 26px; font-weight: 600; color: #222; }
     .stat-label { font-size: 11px; color: #888; margin-top: 2px; }
-    .poop-btn { padding: 8px 16px; border-radius: 8px; border: 0.5px solid #ddd; background: white; cursor: pointer; font-size: 14px; color: #222; }
-    .poop-log { margin-top: 10px; display: flex; flex-direction: column; gap: 4px; }
-    .poop-item { display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: #888; background: #f5f5f0; border-radius: 6px; padding: 5px 10px; }
-    .poop-time { cursor: pointer; text-decoration: underline dotted; }
+    .walk-list { display: flex; flex-direction: column; gap: 8px; }
+    .walk-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid #e8e8e0; background: #fafaf8; }
+    .walk-row.done { background: #E8F7F1; border-color: #5DCAA5; }
+    .walk-row.edited { background: #EAF2FC; border-color: #85B7EB; }
+    .walk-icon { font-size: 22px; width: 28px; text-align: center; flex-shrink: 0; }
+    .walk-label { font-size: 14px; font-weight: 500; color: #444; flex: 1; }
+    .walk-row.done .walk-label { color: #085041; }
+    .walk-row.edited .walk-label { color: #0C447C; }
+    .walk-time { font-size: 13px; color: #aaa; min-width: 42px; text-align: right; }
+    .walk-row.done .walk-time { color: #1D9E75; font-weight: 500; cursor: pointer; text-decoration: underline dotted; }
+    .walk-row.edited .walk-time { color: #185FA5; font-weight: 500; cursor: pointer; text-decoration: underline dotted; }
+    .walk-edited-tag { font-size: 10px; color: #185FA5; background: #E6F1FB; border-radius: 4px; padding: 2px 6px; }
+    .walk-check-btn { padding: 6px 14px; border-radius: 8px; font-size: 13px; font-weight: 500; cursor: pointer; border: none; flex-shrink: 0; }
+    .walk-check-btn.unchecked { background: #1D9E75; color: white; }
+    .walk-check-btn.checked { background: #fee; color: #993C1D; border: 1px solid #f5c5b5; }
+    .message-box { background: #E1F5EE; border-radius: 10px; padding: 12px; text-align: center; font-size: 14px; color: #085041; margin-top: 12px; font-weight: 500; }
+    .poop-btn { padding: 9px 18px; border-radius: 10px; border: none; background: #1D9E75; color: white; cursor: pointer; font-size: 14px; font-weight: 500; }
+    .poop-log { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .poop-item { display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: #555; background: #f5f5f0; border-radius: 8px; padding: 8px 12px; }
+    .poop-time { cursor: pointer; text-decoration: underline dotted; color: #555; }
     .poop-time.edited { color: #185FA5; }
-    .edited-tag { font-size: 10px; color: #185FA5; background: #E6F1FB; border-radius: 4px; padding: 1px 5px; margin-left: 4px; }
-    .undo-btn { font-size: 11px; color: #993C1D; background: none; border: none; cursor: pointer; padding: 2px 6px; }
-    .notify-btn { width: 100%; padding: 10px; border-radius: 8px; border: 0.5px solid #ddd; background: white; cursor: pointer; font-size: 14px; color: #222; text-align: left; display: flex; align-items: center; justify-content: space-between; }
+    .edited-tag { font-size: 10px; color: #185FA5; background: #E6F1FB; border-radius: 4px; padding: 2px 6px; margin-left: 4px; }
+    .undo-btn { font-size: 12px; color: #993C1D; background: #fee; border: 1px solid #f5c5b5; border-radius: 6px; cursor: pointer; padding: 3px 8px; }
+    .notify-btn { width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid #ddd; background: white; cursor: pointer; font-size: 14px; color: #222; text-align: left; display: flex; align-items: center; justify-content: space-between; }
     .notify-btn.off { background: #FAEEDA; border-color: #EF9F27; color: #633806; }
-    .reason-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
-    .reason-btn { padding: 8px; border-radius: 8px; border: 0.5px solid #ddd; background: white; cursor: pointer; font-size: 13px; color: #222; text-align: center; }
-    .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
-    .cal-header { font-size: 11px; color: #aaa; text-align: center; padding: 2px 0; }
-    .cal-day { aspect-ratio: 1; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #888; background: #f5f5f0; }
-    .cal-day.has-walk { background: #E1F5EE; color: #085041; font-weight: 500; }
-    .cal-day.today { border: 1.5px solid #1D9E75; }
-    .cal-day.empty { background: transparent; }
-    .message-box { background: #E1F5EE; border-radius: 8px; padding: 12px; text-align: center; font-size: 14px; color: #085041; margin-top: 8px; font-weight: 500; }
-    .week-badge { background: #EEEDFE; border-radius: 8px; padding: 10px 12px; font-size: 13px; color: #3C3489; text-align: center; margin-top: 8px; }
-    .surprise-overlay { background: #FAEEDA; border-radius: 12px; padding: 1.25rem; text-align: center; margin-bottom: 1rem; border: 0.5px solid #EF9F27; }
-    .surprise-text { font-size: 15px; font-weight: 500; color: #412402; margin-top: 8px; }
-    .total-badge { font-size: 12px; color: #aaa; }
+    .reason-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .reason-btn { padding: 10px; border-radius: 10px; border: 1px solid #ddd; background: white; cursor: pointer; font-size: 13px; font-weight: 500; color: #222; text-align: center; }
+    .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .cal-header { font-size: 11px; color: #aaa; text-align: center; padding: 3px 0; }
+    .cal-day { aspect-ratio: 1; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #888; background: #f5f5f0; cursor: pointer; }
+    .cal-day:hover { opacity: 0.75; }
+    .cal-day.has-walk { background: #E1F5EE; color: #085041; font-weight: 600; }
+    .cal-day.today { border: 2px solid #1D9E75; }
+    .cal-day.empty { background: transparent; cursor: default; }
+    .week-badge { background: #EEEDFE; border-radius: 10px; padding: 10px 14px; font-size: 13px; color: #3C3489; text-align: center; margin-top: 10px; font-weight: 500; }
+    .surprise-overlay { background: #FAEEDA; border-radius: 14px; padding: 1.5rem; text-align: center; margin-bottom: 1rem; border: 1px solid #EF9F27; }
+    .surprise-text { font-size: 15px; font-weight: 500; color: #412402; margin-top: 8px; line-height: 1.6; }
     .hidden { display: none !important; }
-    .picker-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; z-index: 10; }
-    .picker-box { background: white; border-radius: 16px; padding: 1.25rem; width: 260px; }
-    .picker-title { font-size: 14px; font-weight: 500; color: #222; margin-bottom: 12px; text-align: center; }
-    .picker-selects { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 16px; }
-    .picker-selects select { font-size: 20px; font-weight: 500; padding: 6px 8px; border-radius: 8px; border: 0.5px solid #ddd; background: #f5f5f0; color: #222; }
+    .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center; z-index: 20; }
+    .picker-box { background: white; border-radius: 16px; padding: 1.5rem; width: 270px; }
+    .picker-title { font-size: 15px; font-weight: 600; color: #222; margin-bottom: 14px; text-align: center; }
+    .picker-selects { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 18px; }
+    .picker-selects select { font-size: 22px; font-weight: 500; padding: 8px 10px; border-radius: 10px; border: 1px solid #ddd; background: #f5f5f0; color: #222; }
     .picker-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .picker-actions button { padding: 9px; border-radius: 8px; font-size: 14px; cursor: pointer; border: 0.5px solid #ddd; background: white; color: #222; }
+    .picker-actions button { padding: 10px; border-radius: 10px; font-size: 14px; font-weight: 500; cursor: pointer; border: 1px solid #ddd; background: white; color: #222; }
     .picker-actions button.confirm { background: #1D9E75; color: white; border-color: #1D9E75; }
+    .day-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.4); display: flex; align-items: flex-end; justify-content: center; z-index: 15; }
+    .day-modal-box { background: white; border-radius: 20px 20px 0 0; padding: 1.25rem; width: 100%; max-width: 420px; max-height: 80vh; overflow-y: auto; }
+    .day-modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .day-modal-title { font-size: 16px; font-weight: 600; color: #222; }
+    .day-modal-close { font-size: 22px; background: #f5f5f0; border: none; cursor: pointer; color: #666; border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; }
+    .day-section-title { font-size: 12px; font-weight: 600; color: #888; margin-bottom: 8px; margin-top: 14px; }
   </style>
 </head>
 <body>
+<div class="app">
 
-<div id="app-root">
-  <div class="app">
-
-    <div id="surprise" class="surprise-overlay hidden">
-      <div style="font-size:32px;">🐾</div>
-      <div class="surprise-text" id="surprise-text"></div>
-      <button onclick="document.getElementById('surprise').classList.add('hidden')" style="margin-top:10px;font-size:12px;color:#854F0B;background:none;border:none;cursor:pointer;">とじる</button>
-    </div>
-
-    <div class="header">
-      <div class="header-left">
-        <img class="avatar" src="もづく.jpg" alt="もづく">
-        <div>
-          <div class="title">もづくの散歩</div>
-          <div class="subtitle" id="today-date"></div>
-        </div>
-      </div>
-      <div class="total-badge">累計 <span id="total-count">0</span> 回</div>
-    </div>
-
-    <div class="stats-row">
-      <div class="stat-card"><div class="stat-num" id="today-walks">0</div><div class="stat-label">今日の散歩</div></div>
-      <div class="stat-card"><div class="stat-num" id="week-walks">0</div><div class="stat-label">今週の散歩</div></div>
-      <div class="stat-card"><div class="stat-num" id="poop-num">0</div><div class="stat-label">うんこ回数</div></div>
-    </div>
-
-    <div class="card">
-      <div class="card-title">散歩チェック　<span style="font-size:11px;color:#bbb;font-weight:400;">時間をタップで修正</span></div>
-      <div class="walk-grid">
-        <button class="walk-btn" id="btn-morning" onclick="handleWalkTap('morning')">
-          <span class="icon">🌅</span><span class="label">朝</span><span class="time" id="time-morning">--:--</span><span class="edited-badge hidden" id="edited-morning">修正済み</span>
-        </button>
-        <button class="walk-btn" id="btn-noon" onclick="handleWalkTap('noon')">
-          <span class="icon">☀️</span><span class="label">昼</span><span class="time" id="time-noon">--:--</span><span class="edited-badge hidden" id="edited-noon">修正済み</span>
-        </button>
-        <button class="walk-btn" id="btn-evening" onclick="handleWalkTap('evening')">
-          <span class="icon">🌇</span><span class="label">夕</span><span class="time" id="time-evening">--:--</span><span class="edited-badge hidden" id="edited-evening">修正済み</span>
-        </button>
-        <button class="walk-btn" id="btn-night" onclick="handleWalkTap('night')">
-          <span class="icon">🌙</span><span class="label">夜</span><span class="time" id="time-night">--:--</span><span class="edited-badge hidden" id="edited-night">修正済み</span>
-        </button>
-      </div>
-      <div id="all-done-msg" class="message-box hidden">今日もかわいがってくれてありがとう！</div>
-    </div>
-
-    <div class="card">
-      <div class="card-title">うんこチェック</div>
-      <div style="display:flex;align-items:center;gap:10px;">
-        <button class="poop-btn" onclick="addPoop()">うんこした！</button>
-        <span style="font-size:14px;color:#888;">今日 <span id="poop-today">0</span> 回</span>
-      </div>
-      <div class="poop-log" id="poop-log"></div>
-    </div>
-
-    <div class="card">
-      <div class="card-title">通知設定</div>
-      <button class="notify-btn" id="notify-btn" onclick="toggleNotify()">
-        <span id="notify-label">通知オン</span>
-        <span style="font-size:12px;color:#aaa;" id="notify-reason"></span>
-      </button>
-      <div id="reason-picker" class="reason-row hidden">
-        <button class="reason-btn" onclick="setReason('雨')">雨</button>
-        <button class="reason-btn" onclick="setReason('用事')">用事</button>
-        <button class="reason-btn" onclick="setReason('その他')">その他</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-title">今月のカレンダー</div>
-      <div class="calendar-grid" id="calendar"></div>
-      <div id="week-summary" class="week-badge hidden"></div>
-    </div>
-
+  <div id="surprise" class="surprise-overlay hidden">
+    <div style="font-size:36px;">🐾</div>
+    <div class="surprise-text" id="surprise-text"></div>
+    <button onclick="document.getElementById('surprise').classList.add('hidden')" style="margin-top:12px;font-size:13px;color:#854F0B;background:#fde8c4;border:1px solid #EF9F27;border-radius:8px;padding:6px 16px;cursor:pointer;">とじる</button>
   </div>
 
-  <div id="picker-overlay" class="picker-overlay hidden">
-    <div class="picker-box">
-      <div class="picker-title" id="picker-title">時間を修正</div>
-      <div class="picker-selects">
-        <select id="pick-hour"></select>
-        <span style="font-size:18px;color:#222;">:</span>
-        <select id="pick-min"></select>
+  <div class="header">
+    <div class="header-left">
+      <img class="avatar" src="もづく.jpg" alt="もづく">
+      <div>
+        <div class="title">もづくの散歩</div>
+        <div class="subtitle" id="today-date"></div>
       </div>
-      <div class="picker-actions">
-        <button onclick="closePicker()">キャンセル</button>
-        <button class="confirm" onclick="confirmPicker()">確定</button>
+    </div>
+    <div class="total-badge">累計 <span id="total-count">0</span> 回</div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-num" id="today-walks">0</div><div class="stat-label">今日の散歩</div></div>
+    <div class="stat-card"><div class="stat-num" id="week-walks">0</div><div class="stat-label">今週の散歩</div></div>
+    <div class="stat-card"><div class="stat-num" id="poop-num">0</div><div class="stat-label">うんこ回数</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🦮 散歩チェック</div>
+    <div class="walk-list">
+      <div class="walk-row" id="row-morning">
+        <span class="walk-icon">🌅</span>
+        <span class="walk-label">朝</span>
+        <span class="walk-time" id="time-morning" onclick="editWalkTime('morning')">--:--</span>
+        <span class="walk-edited-tag hidden" id="edited-morning">修正済み</span>
+        <button class="walk-check-btn unchecked" id="walkbtn-morning" onclick="handleWalkTap('morning')">チェック</button>
       </div>
+      <div class="walk-row" id="row-noon">
+        <span class="walk-icon">☀️</span>
+        <span class="walk-label">昼</span>
+        <span class="walk-time" id="time-noon" onclick="editWalkTime('noon')">--:--</span>
+        <span class="walk-edited-tag hidden" id="edited-noon">修正済み</span>
+        <button class="walk-check-btn unchecked" id="walkbtn-noon" onclick="handleWalkTap('noon')">チェック</button>
+      </div>
+      <div class="walk-row" id="row-evening">
+        <span class="walk-icon">🌇</span>
+        <span class="walk-label">夕</span>
+        <span class="walk-time" id="time-evening" onclick="editWalkTime('evening')">--:--</span>
+        <span class="walk-edited-tag hidden" id="edited-evening">修正済み</span>
+        <button class="walk-check-btn unchecked" id="walkbtn-evening" onclick="handleWalkTap('evening')">チェック</button>
+      </div>
+      <div class="walk-row" id="row-night">
+        <span class="walk-icon">🌙</span>
+        <span class="walk-label">夜</span>
+        <span class="walk-time" id="time-night" onclick="editWalkTime('night')">--:--</span>
+        <span class="walk-edited-tag hidden" id="edited-night">修正済み</span>
+        <button class="walk-check-btn unchecked" id="walkbtn-night" onclick="handleWalkTap('night')">チェック</button>
+      </div>
+    </div>
+    <div id="all-done-msg" class="message-box hidden">🐾 今日もかわいがってくれてありがとう！</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">💩 うんこチェック</div>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <button class="poop-btn" onclick="addPoop()">うんこした！</button>
+      <span style="font-size:14px;color:#888;">今日 <span id="poop-today">0</span> 回</span>
+    </div>
+    <div class="poop-log" id="poop-log"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔔 通知設定</div>
+    <button class="notify-btn" id="notify-btn" onclick="toggleNotify()">
+      <span id="notify-label">通知オン</span>
+      <span style="font-size:13px;" id="notify-reason"></span>
+    </button>
+    <div id="reason-picker" class="reason-row hidden">
+      <button class="reason-btn" onclick="setReason('雨')">🌧 雨</button>
+      <button class="reason-btn" onclick="setReason('用事')">📅 用事</button>
+      <button class="reason-btn" onclick="setReason('その他')">… その他</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📅 今月のカレンダー　<span style="font-size:11px;color:#bbb;font-weight:400;">日付をタップで詳細</span></div>
+    <div class="calendar-grid" id="calendar"></div>
+    <div id="week-summary" class="week-badge hidden"></div>
+  </div>
+
+</div>
+
+<!-- ピッカー -->
+<div id="picker-overlay" class="overlay hidden">
+  <div class="picker-box">
+    <div class="picker-title" id="picker-title">時間を修正</div>
+    <div class="picker-selects">
+      <select id="pick-hour"></select>
+      <span style="font-size:20px;color:#222;font-weight:500;">:</span>
+      <select id="pick-min"></select>
+    </div>
+    <div class="picker-actions">
+      <button onclick="closePicker()">キャンセル</button>
+      <button class="confirm" onclick="confirmPicker()">確定</button>
     </div>
   </div>
 </div>
 
-<script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js');
-  }
+<!-- 日付詳細モーダル -->
+<div id="day-modal" class="day-modal hidden">
+  <div class="day-modal-box">
+    <div class="day-modal-header">
+      <div class="day-modal-title" id="day-modal-title"></div>
+      <button class="day-modal-close" onclick="closeDayModal()">×</button>
+    </div>
+    <div class="day-section-title">🦮 散歩チェック</div>
+    <div class="walk-list" id="day-walk-list"></div>
+    <div class="day-section-title">💩 うんこチェック</div>
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+      <button class="poop-btn" onclick="addPoopForDay()">うんこした！</button>
+      <span style="font-size:14px;color:#888;"><span id="day-poop-count">0</span> 回</span>
+    </div>
+    <div class="poop-log" id="day-poop-log"></div>
+  </div>
+</div>
 
-  const SLOTS = ['morning','noon','evening','night'];
-  const SLOT_NAMES = {morning:'朝',noon:'昼',evening:'夕',night:'夜'};
-  const SURPRISE_MESSAGES = {
+<script>
+  if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js');
+
+  const SLOTS=['morning','noon','evening','night'];
+  const SLOT_NAMES={morning:'朝',noon:'昼',evening:'夕',night:'夜'};
+  const SLOT_ICONS={morning:'🌅',noon:'☀️',evening:'🌇',night:'🌙'};
+  const SURPRISE_MESSAGES={
     50:"50回も散歩につれてってくれてありがとう！ぼく、しあわせだよ",
     100:"100回達成！！ぼくのこと、こんなに大切にしてくれてありがとう！",
     150:"150回も！？ぼく、あなたのこと大好きだよ",
@@ -175,212 +216,254 @@
     300:"300回達成！！3ヶ月間、ぼくのそばにいてくれてありがとう！"
   };
 
-  let state = JSON.parse(localStorage.getItem('modzuku_v3') || 'null') || {
-    walks:{}, poopLog:{}, walkEdited:{}, poopEdited:{},
-    notifyOff:false, notifyReason:'', totalWalks:0, shownSurprises:[]
+  let state=JSON.parse(localStorage.getItem('modzuku_v5')||'null')||{
+    walks:{},poopLog:{},walkEdited:{},notifyOff:false,notifyReason:'',totalWalks:0,shownSurprises:[]
   };
-  let pickerCtx = null;
+  let pickerCtx=null, selectedDay=null;
 
-  function todayKey() {
-    const d = new Date();
-    return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+  function todayKey(){const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;}
+  function save(){
+    state.totalWalks=Object.values(state.walks).reduce((sum,day)=>sum+Object.keys(day).length,0);
+    localStorage.setItem('modzuku_v5',JSON.stringify(state));
   }
-function save() {
-  state.totalWalks = Object.values(state.walks).reduce((sum, day) => sum + Object.keys(day).length, 0);
-  localStorage.setItem('modzuku_v3', JSON.stringify(state));
-}
-  function fmt(date) { return `${String(date.getHours()).padStart(2,'0')}:${String(date.getMinutes()).padStart(2,'0')}`; }
+  function fmt(d){return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;}
 
-  function buildPickerOptions() {
-    const h = document.getElementById('pick-hour');
-    const m = document.getElementById('pick-min');
-    if (h.options.length === 0) {
-      for (let i = 0; i < 24; i++) h.add(new Option(String(i).padStart(2,'0'), i));
-      for (let i = 0; i < 60; i++) m.add(new Option(String(i).padStart(2,'0'), i));
+  function buildPickerOptions(){
+    const h=document.getElementById('pick-hour'),m=document.getElementById('pick-min');
+    if(h.options.length===0){
+      for(let i=0;i<24;i++)h.add(new Option(String(i).padStart(2,'0'),i));
+      for(let i=0;i<60;i++)m.add(new Option(String(i).padStart(2,'0'),i));
     }
   }
-
-  function openPicker(title, currentTime, onConfirm) {
+  function openPicker(title,currentTime,onConfirm){
     buildPickerOptions();
-    document.getElementById('picker-title').textContent = title;
-    const parts = currentTime ? currentTime.split(':') : [new Date().getHours(), new Date().getMinutes()];
-    document.getElementById('pick-hour').value = parseInt(parts[0]);
-    document.getElementById('pick-min').value = parseInt(parts[1]);
-    pickerCtx = onConfirm;
+    document.getElementById('picker-title').textContent=title;
+    const p=currentTime?currentTime.split(':'):[new Date().getHours(),new Date().getMinutes()];
+    document.getElementById('pick-hour').value=parseInt(p[0]);
+    document.getElementById('pick-min').value=parseInt(p[1]);
+    pickerCtx=onConfirm;
     document.getElementById('picker-overlay').classList.remove('hidden');
   }
-
-  function closePicker() {
-    document.getElementById('picker-overlay').classList.add('hidden');
-    pickerCtx = null;
-  }
-
-  function confirmPicker() {
-    const h = String(document.getElementById('pick-hour').value).padStart(2,'0');
-    const m = String(document.getElementById('pick-min').value).padStart(2,'0');
-    if (pickerCtx) pickerCtx(`${h}:${m}`);
+  function closePicker(){document.getElementById('picker-overlay').classList.add('hidden');pickerCtx=null;}
+  function confirmPicker(){
+    const h=String(document.getElementById('pick-hour').value).padStart(2,'0');
+    const m=String(document.getElementById('pick-min').value).padStart(2,'0');
+    if(pickerCtx)pickerCtx(`${h}:${m}`);
     closePicker();
   }
 
-  function handleWalkTap(slot) {
-    const key = todayKey();
-    if (!state.walks[key] || !state.walks[key][slot]) {
-      if (!state.walks[key]) state.walks[key] = {};
-      state.walks[key][slot] = fmt(new Date());
-      state.totalWalks++;
-      save(); render(); checkSurprise();
+  function handleWalkTap(slot){
+    const key=todayKey();
+    if(!state.walks[key])state.walks[key]={};
+    if(!state.walks[key][slot]){
+      state.walks[key][slot]=fmt(new Date());
+      save();render();checkSurprise();
     } else {
-      openPicker(`${SLOT_NAMES[slot]}の散歩時間を修正`, state.walks[key][slot], (newTime) => {
-        if (!state.walkEdited[key]) state.walkEdited[key] = {};
-        state.walks[key][slot] = newTime;
-        state.walkEdited[key][slot] = true;
-        save(); render();
-      });
+      undoWalk(slot);
+    }
+  }
+  function editWalkTime(slot){
+    const key=todayKey();
+    if(!state.walks[key]||!state.walks[key][slot])return;
+    openPicker(`${SLOT_NAMES[slot]}の散歩時間を修正`,state.walks[key][slot],(t)=>{
+      if(!state.walkEdited[key])state.walkEdited[key]={};
+      state.walks[key][slot]=t;state.walkEdited[key][slot]=true;
+      save();render();
+    });
+  }
+  function undoWalk(slot){
+    const key=todayKey();
+    if(state.walks[key]&&state.walks[key][slot]){
+      delete state.walks[key][slot];
+      if(state.walkEdited[key])delete state.walkEdited[key][slot];
+      save();render();
     }
   }
 
-  function checkSurprise() {
-    const t = state.totalWalks;
-    const milestone = [50,100,150,200,250,300].find(m => t >= m && !state.shownSurprises.includes(m));
-    if (milestone) {
-      state.shownSurprises.push(milestone); save();
-      document.getElementById('surprise-text').textContent = `${milestone}回達成！！` + SURPRISE_MESSAGES[milestone];
+  function checkSurprise(){
+    const t=state.totalWalks;
+    const ms=[50,100,150,200,250,300].find(m=>t>=m&&!state.shownSurprises.includes(m));
+    if(ms){
+      state.shownSurprises.push(ms);save();
+      document.getElementById('surprise-text').textContent=`${ms}回達成！！`+SURPRISE_MESSAGES[ms];
       document.getElementById('surprise').classList.remove('hidden');
     }
   }
 
-  function addPoop() {
-    const key = todayKey();
-    if (!state.poopLog[key]) state.poopLog[key] = [];
-    state.poopLog[key].push({time: fmt(new Date()), edited: false});
-    save(); render();
+  function addPoop(){
+    const key=todayKey();
+    if(!state.poopLog[key])state.poopLog[key]=[];
+    state.poopLog[key].push({time:fmt(new Date()),edited:false});
+    save();render();
   }
-
-  function undoLastPoop() {
-    const key = todayKey();
-    if (state.poopLog[key] && state.poopLog[key].length > 0) {
-      state.poopLog[key].pop(); save(); render();
-    }
+  function undoLastPoop(){
+    const key=todayKey();
+    if(state.poopLog[key]&&state.poopLog[key].length>0){state.poopLog[key].pop();save();render();}
   }
-
-  function editPoopTime(idx) {
-    const key = todayKey();
-    const current = state.poopLog[key][idx].time;
-    openPicker(`${idx+1}回目のうんこ時間を修正`, current, (newTime) => {
-      state.poopLog[key][idx].time = newTime;
-      state.poopLog[key][idx].edited = true;
-      save(); render();
+  function editPoopTime(idx){
+    const key=todayKey();
+    openPicker(`${idx+1}回目のうんこ時間を修正`,state.poopLog[key][idx].time,(t)=>{
+      state.poopLog[key][idx].time=t;state.poopLog[key][idx].edited=true;save();render();
     });
   }
 
-  function toggleNotify() {
-    if (!state.notifyOff) {
-      document.getElementById('reason-picker').classList.remove('hidden');
-    } else {
-      state.notifyOff = false; state.notifyReason = '';
-      save(); render();
-    }
+  function toggleNotify(){
+    if(!state.notifyOff){document.getElementById('reason-picker').classList.remove('hidden');}
+    else{state.notifyOff=false;state.notifyReason='';save();render();}
   }
-
-  function setReason(reason) {
-    state.notifyOff = true; state.notifyReason = reason;
+  function setReason(r){
+    state.notifyOff=true;state.notifyReason=r;
     document.getElementById('reason-picker').classList.add('hidden');
-    save(); render();
+    save();render();
   }
 
-  function getWeekWalks() {
-    const now = new Date();
-    const day = now.getDay();
-    let total = 0;
-    for (let i = 0; i < 7; i++) {
-      const d = new Date(now);
-      d.setDate(now.getDate() - ((day + 6 - i) % 7));
-      const key = `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
-      if (state.walks[key]) total += Object.keys(state.walks[key]).length;
+  function getWeekWalks(){
+    const now=new Date(),day=now.getDay();let total=0;
+    for(let i=0;i<7;i++){
+      const d=new Date(now);d.setDate(now.getDate()-((day+6-i)%7));
+      const key=`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+      if(state.walks[key])total+=Object.keys(state.walks[key]).length;
     }
     return total;
   }
 
-  function renderCalendar() {
-    const now = new Date();
-    const year = now.getFullYear(), month = now.getMonth(), today = now.getDate();
-    const firstDay = new Date(year, month, 1).getDay();
-    const daysInMonth = new Date(year, month+1, 0).getDate();
-    const days = ['日','月','火','水','木','金','土'];
-    let html = days.map(d => `<div class="cal-header">${d}</div>`).join('');
-    for (let i = 0; i < firstDay; i++) html += `<div class="cal-day empty"></div>`;
-    for (let d = 1; d <= daysInMonth; d++) {
-      const key = `${year}-${month+1}-${d}`;
-      const count = state.walks[key] ? Object.keys(state.walks[key]).length : 0;
-      const cls = [(count > 0 ? 'has-walk' : ''), (d === today ? 'today' : '')].join(' ');
-      html += `<div class="cal-day ${cls}">${d}</div>`;
+  function openDayModal(key,label){
+    selectedDay=key;
+    document.getElementById('day-modal-title').textContent=label;
+    document.getElementById('day-modal').classList.remove('hidden');
+    renderDayModal();
+  }
+  function closeDayModal(){document.getElementById('day-modal').classList.add('hidden');selectedDay=null;}
+
+  function handleDayWalkTap(slot){
+    if(!state.walks[selectedDay])state.walks[selectedDay]={};
+    if(!state.walks[selectedDay][slot]){
+      state.walks[selectedDay][slot]=fmt(new Date());
+      save();renderDayModal();if(selectedDay===todayKey())render();checkSurprise();
+    } else {
+      openPicker(`${SLOT_NAMES[slot]}の散歩時間を修正`,state.walks[selectedDay][slot],(t)=>{
+        if(!state.walkEdited[selectedDay])state.walkEdited[selectedDay]={};
+        state.walks[selectedDay][slot]=t;state.walkEdited[selectedDay][slot]=true;
+        save();renderDayModal();if(selectedDay===todayKey())render();
+      });
     }
-    document.getElementById('calendar').innerHTML = html;
+  }
+  function undoWalkForDay(slot){
+    if(state.walks[selectedDay]&&state.walks[selectedDay][slot]){
+      delete state.walks[selectedDay][slot];
+      if(state.walkEdited[selectedDay])delete state.walkEdited[selectedDay][slot];
+      save();renderDayModal();if(selectedDay===todayKey())render();
+    }
+  }
+  function addPoopForDay(){
+    if(!state.poopLog[selectedDay])state.poopLog[selectedDay]=[];
+    state.poopLog[selectedDay].push({time:fmt(new Date()),edited:false});
+    save();renderDayModal();if(selectedDay===todayKey())render();
+  }
+  function undoLastPoopForDay(){
+    if(state.poopLog[selectedDay]&&state.poopLog[selectedDay].length>0){
+      state.poopLog[selectedDay].pop();save();renderDayModal();if(selectedDay===todayKey())render();
+    }
+  }
+  function editPoopTimeForDay(idx){
+    openPicker(`${idx+1}回目のうんこ時間を修正`,state.poopLog[selectedDay][idx].time,(t)=>{
+      state.poopLog[selectedDay][idx].time=t;state.poopLog[selectedDay][idx].edited=true;
+      save();renderDayModal();if(selectedDay===todayKey())render();
+    });
   }
 
-  function render() {
-    const key = todayKey();
-    const todayWalks = state.walks[key] || {};
-    const todayEdited = state.walkEdited[key] || {};
-    const poops = state.poopLog[key] || [];
-
-    document.getElementById('today-walks').textContent = Object.keys(todayWalks).length;
-    document.getElementById('week-walks').textContent = getWeekWalks();
-    document.getElementById('poop-num').textContent = poops.length;
-    document.getElementById('poop-today').textContent = poops.length;
-    document.getElementById('total-count').textContent = state.totalWalks;
-
-    SLOTS.forEach(slot => {
-      const btn = document.getElementById(`btn-${slot}`);
-      const timeEl = document.getElementById(`time-${slot}`);
-      const editedBadge = document.getElementById(`edited-${slot}`);
-      btn.classList.remove('done','edited');
-      editedBadge.classList.add('hidden');
-      if (todayWalks[slot]) {
-        if (todayEdited[slot]) {
-          btn.classList.add('edited');
-          editedBadge.classList.remove('hidden');
-        } else {
-          btn.classList.add('done');
+  function renderDayModal(){
+    const walks=state.walks[selectedDay]||{};
+    const edited=state.walkEdited[selectedDay]||{};
+    const poops=state.poopLog[selectedDay]||[];
+    let html='';
+    SLOTS.forEach(slot=>{
+      const done=!!walks[slot],isEdited=done&&edited[slot];
+      const cls=isEdited?'edited':(done?'done':'');
+      html+=`<div class="walk-row ${cls}">
+        <span class="walk-icon">${SLOT_ICONS[slot]}</span>
+        <span class="walk-label">${SLOT_NAMES[slot]}</span>
+        <span class="walk-time" style="${done?'cursor:pointer;text-decoration:underline dotted;':''}" onclick="handleDayWalkTap('${slot}')">${walks[slot]||'--:--'}</span>
+        ${isEdited?'<span class="walk-edited-tag">修正済み</span>':''}
+        ${done
+          ?`<button class="walk-check-btn checked" onclick="event.stopPropagation();undoWalkForDay('${slot}')">取消</button>`
+          :`<button class="walk-check-btn unchecked" onclick="handleDayWalkTap('${slot}')">チェック</button>`
         }
-        timeEl.textContent = todayWalks[slot];
+      </div>`;
+    });
+    document.getElementById('day-walk-list').innerHTML=html;
+    document.getElementById('day-poop-count').textContent=poops.length;
+    document.getElementById('day-poop-log').innerHTML=poops.map((p,i)=>
+      `<div class="poop-item">
+        <span>${i+1}回目　<span class="poop-time ${p.edited?'edited':''}" onclick="editPoopTimeForDay(${i})">${p.time}</span>${p.edited?'<span class="edited-tag">修正済み</span>':''}</span>
+        ${i===poops.length-1?`<button class="undo-btn" onclick="undoLastPoopForDay()">取り消し</button>`:''}
+      </div>`
+    ).join('');
+  }
+
+  function renderCalendar(){
+    const now=new Date(),year=now.getFullYear(),month=now.getMonth(),today=now.getDate();
+    const firstDay=new Date(year,month,1).getDay(),daysInMonth=new Date(year,month+1,0).getDate();
+    let html=['日','月','火','水','木','金','土'].map(d=>`<div class="cal-header">${d}</div>`).join('');
+    for(let i=0;i<firstDay;i++)html+=`<div class="cal-day empty"></div>`;
+    for(let d=1;d<=daysInMonth;d++){
+      const key=`${year}-${month+1}-${d}`;
+      const count=state.walks[key]?Object.keys(state.walks[key]).length:0;
+      const cls=[(count>0?'has-walk':''),(d===today?'today':'')].join(' ');
+      html+=`<div class="cal-day ${cls}" onclick="openDayModal('${key}','${month+1}月${d}日')">${d}</div>`;
+    }
+    document.getElementById('calendar').innerHTML=html;
+  }
+
+  function render(){
+    const key=todayKey();
+    const todayWalks=state.walks[key]||{};
+    const todayEdited=state.walkEdited[key]||{};
+    const poops=state.poopLog[key]||[];
+
+    document.getElementById('today-walks').textContent=Object.keys(todayWalks).length;
+    document.getElementById('week-walks').textContent=getWeekWalks();
+    document.getElementById('poop-num').textContent=poops.length;
+    document.getElementById('poop-today').textContent=poops.length;
+    document.getElementById('total-count').textContent=state.totalWalks;
+
+    SLOTS.forEach(slot=>{
+      const row=document.getElementById(`row-${slot}`);
+      const timeEl=document.getElementById(`time-${slot}`);
+      const editedBadge=document.getElementById(`edited-${slot}`);
+      const btn=document.getElementById(`walkbtn-${slot}`);
+      row.classList.remove('done','edited');
+      editedBadge.classList.add('hidden');
+      if(todayWalks[slot]){
+        if(todayEdited[slot]){row.classList.add('edited');editedBadge.classList.remove('hidden');}
+        else{row.classList.add('done');}
+        timeEl.textContent=todayWalks[slot];
+        btn.textContent='取消';btn.className='walk-check-btn checked';
       } else {
-        timeEl.textContent = '--:--';
+        timeEl.textContent='--:--';
+        btn.textContent='チェック';btn.className='walk-check-btn unchecked';
       }
     });
 
-    document.getElementById('all-done-msg').classList.toggle('hidden', !SLOTS.every(s => todayWalks[s]));
+    document.getElementById('all-done-msg').classList.toggle('hidden',!SLOTS.every(s=>todayWalks[s]));
 
-    const logEl = document.getElementById('poop-log');
-    logEl.innerHTML = poops.map((p, i) =>
+    document.getElementById('poop-log').innerHTML=poops.map((p,i)=>
       `<div class="poop-item">
-        <span>${i+1}回目　<span class="poop-time ${p.edited?'edited':''}" onclick="editPoopTime(${i})">${p.time}</span>${p.edited ? '<span class="edited-tag">修正済み</span>' : ''}</span>
-        ${i === poops.length-1 ? `<button class="undo-btn" onclick="undoLastPoop()">取り消し</button>` : ''}
+        <span>${i+1}回目　<span class="poop-time ${p.edited?'edited':''}" onclick="editPoopTime(${i})">${p.time}</span>${p.edited?'<span class="edited-tag">修正済み</span>':''}</span>
+        ${i===poops.length-1?`<button class="undo-btn" onclick="undoLastPoop()">取り消し</button>`:''}
       </div>`
     ).join('');
 
-    const notifyBtn = document.getElementById('notify-btn');
-    if (state.notifyOff) {
-      notifyBtn.classList.add('off');
-      document.getElementById('notify-label').textContent = '通知オフ中';
-      document.getElementById('notify-reason').textContent = state.notifyReason;
-    } else {
-      notifyBtn.classList.remove('off');
-      document.getElementById('notify-label').textContent = '通知オン';
-      document.getElementById('notify-reason').textContent = '';
-    }
+    const nb=document.getElementById('notify-btn');
+    if(state.notifyOff){nb.classList.add('off');document.getElementById('notify-label').textContent='通知オフ中';document.getElementById('notify-reason').textContent=state.notifyReason;}
+    else{nb.classList.remove('off');document.getElementById('notify-label').textContent='通知オン';document.getElementById('notify-reason').textContent='';}
 
-    const now = new Date();
-    const weekSummary = document.getElementById('week-summary');
-    if (now.getDay() === 0 && SLOTS.every(s => todayWalks[s])) {
-      weekSummary.textContent = `今週も${getWeekWalks()}回散歩に行ってくれてありがとう！`;
-      weekSummary.classList.remove('hidden');
-    } else {
-      weekSummary.classList.add('hidden');
-    }
+    const now=new Date(),weekSummary=document.getElementById('week-summary');
+    if(now.getDay()===0&&SLOTS.every(s=>todayWalks[s])){weekSummary.textContent=`今週も${getWeekWalks()}回散歩に行ってくれてありがとう！`;weekSummary.classList.remove('hidden');}
+    else weekSummary.classList.add('hidden');
 
-    const d = new Date();
-    document.getElementById('today-date').textContent = `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`;
+    const d=new Date();
+    document.getElementById('today-date').textContent=`${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`;
     renderCalendar();
   }
 
